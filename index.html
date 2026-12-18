@@ -239,24 +239,6 @@
 }
     .tm{font-size:.55em;vertical-align:super;letter-spacing:.04em;opacity:.8;font-weight:600}
 
-/* ===== Language switcher (data lives in i18n.json) ===== */
-.lang-wrap{margin-left:16px;display:flex;align-items:center}
-.lang-wrap select{
-    background:#0f1a2e;color:#cbd5e1;border:1px solid #1e293b;border-radius:6px;
-    padding:7px 10px;font-size:13px;font-family:inherit;cursor:pointer;outline:none;
-    transition:border-color .18s,color .18s;
-}
-.lang-wrap select:hover,.lang-wrap select:focus{border-color:#2563eb;color:#fff}
-.lang-note{
-    display:none;background:#f8fafc;border-bottom:1px solid #e5e7eb;
-    color:#64748b;font-size:13px;text-align:center;padding:8px 16px;
-}
-.lang-note.on{display:block}
-@media (max-width:768px){
-    .lang-wrap{margin:10px 0 0}
-    .header-inner{flex-direction:column}
-}
-
 /* ===== Visual polish ===== */
 html { scroll-behavior: smooth; }
 ::selection { background: #2563eb; color: #fff; }
@@ -346,15 +328,6 @@ html { scroll-behavior: smooth; }
                     <li><a href="#changelog">Changelog</a></li>
                 </ul>
             </nav>
-            <div class="lang-wrap">
-                <select id="langSel" aria-label="Website language">
-                    <option value="en">English</option>
-                    <option value="zh-CN">简体中文</option>
-                    <option value="zh-TW">繁體中文</option>
-                    <option value="ja">日本語</option>
-                    <option value="ko">한국어</option>
-                </select>
-            </div>
         </div>
     </header>
 
@@ -931,78 +904,6 @@ html { scroll-behavior: smooth; }
     })();
     </script>
 
-<!-- ===== i18n loader: translations live in ./i18n.json (one page, no per-language copies) ===== -->
-<script>
-(function () {
-  var D = null;
-
-  function setAll(sel, arr) {
-    if (!arr) return;
-    var els = document.querySelectorAll(sel);
-    for (var i = 0; i < els.length && i < arr.length; i++) els[i].innerHTML = arr[i];
-  }
-
-  var noteEl = null;
-  function apply(lang) {
-    if (!D) return;
-    var d = D[lang] || D.en;
-
-    setAll(".nav-links a", d.nav);
-    setAll(".section h2", d.h2);
-    setAll(".hero-stat .lbl", d.lbl);
-    setAll(".feature-card h3", d.feat);
-    setAll(".download-info h3", d.dlh3);
-    setAll(".download-btn", d.dlbtn);
-    var hp = document.querySelector(".hero p");
-    if (hp && d.heroP) hp.textContent = d.heroP;
-
-    if (!noteEl) {
-      noteEl = document.createElement("div");
-      noteEl.className = "lang-note";
-      var hdr = document.querySelector(".site-header");
-      if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(noteEl, hdr.nextSibling);
-    }
-    noteEl.textContent = d.note || "";
-    noteEl.classList.toggle("on", !!d.note);
-
-    document.documentElement.setAttribute("lang", lang);
-    try { localStorage.setItem("jb_lang", lang); } catch (e) {}
-  }
-
-  function wire() {
-    var sel = document.getElementById("langSel");
-    if (!sel) return;
-    var saved = null;
-    try { saved = localStorage.getItem("jb_lang"); } catch (e) {}
-    var q = (location.search.match(/[?&]lang=([^&]+)/) || [])[1];
-    var lang = decodeURIComponent(q || saved || "en");
-    if (!D[lang]) lang = "en";
-    sel.value = lang;
-    if (lang !== "en") apply(lang);
-
-    sel.addEventListener("change", function () {
-      var v = sel.value;
-      if (v === "en") {
-        try { localStorage.setItem("jb_lang", "en"); } catch (e) {}
-        location.href = location.pathname;
-        return;
-      }
-      apply(v);
-    });
-  }
-
-  fetch("./i18n.json", { cache: "no-cache" })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) {
-      if (!j) { console.warn("[i18n] i18n.json unavailable, English only"); return; }
-      D = j;
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", wire);
-      } else { wire(); }
-    })
-    .catch(function (e) { console.warn("[i18n] load failed", e); });
-})();
-</script>
 
 <div id="jBar"></div>
 <button id="jTop" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
