@@ -35,10 +35,27 @@
 
         .hero {
             padding: 96px 0 72px;
-            background: linear-gradient(180deg, #0b1220 0%, #111c33 55%, #ffffff 100%);
+            background: linear-gradient(180deg, #0b1220 0%, #12203a 62%, #16264a 100%);
             color: #f8fafc;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid #1e293b;
+            position: relative; overflow: hidden;
         }
+        .hero::before {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(96,165,250,.075) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(96,165,250,.075) 1px, transparent 1px);
+            background-size: 54px 54px;
+            -webkit-mask-image: radial-gradient(circle at 50% 18%, #000 0%, transparent 74%);
+            mask-image: radial-gradient(circle at 50% 18%, #000 0%, transparent 74%);
+        }
+        .hero::after {
+            content: ""; position: absolute; left: 50%; top: -180px;
+            width: 780px; height: 540px; transform: translateX(-50%);
+            background: radial-gradient(closest-side, rgba(37,99,235,.40), transparent 72%);
+            filter: blur(20px); pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; }
         .hero-content { max-width: 820px; margin: 0 auto; text-align: center; }
         .hero h1 { font-size: 46px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
         .version-badge {
@@ -51,7 +68,7 @@
             margin-top: 36px;
         }
         .hero-stat .num { font-size: 30px; font-weight: 800; color: #60a5fa; }
-        .hero-stat .lbl { font-size: 13px; color: #94a3b8; }
+        .hero-stat .lbl { font-size: 13px; color: #a9bbd4; }
 
         .section { padding: 64px 0; }
         .section h2 {
@@ -221,6 +238,98 @@
   .list li{font-size:11px}
 }
     .tm{font-size:.55em;vertical-align:super;letter-spacing:.04em;opacity:.8;font-weight:600}
+
+/* ===== Language switcher (data lives in i18n.json) ===== */
+.lang-wrap{margin-left:16px;display:flex;align-items:center}
+.lang-wrap select{
+    background:#0f1a2e;color:#cbd5e1;border:1px solid #1e293b;border-radius:6px;
+    padding:7px 10px;font-size:13px;font-family:inherit;cursor:pointer;outline:none;
+    transition:border-color .18s,color .18s;
+}
+.lang-wrap select:hover,.lang-wrap select:focus{border-color:#2563eb;color:#fff}
+.lang-note{
+    display:none;background:#f8fafc;border-bottom:1px solid #e5e7eb;
+    color:#64748b;font-size:13px;text-align:center;padding:8px 16px;
+}
+.lang-note.on{display:block}
+@media (max-width:768px){
+    .lang-wrap{margin:10px 0 0}
+    .header-inner{flex-direction:column}
+}
+
+/* ===== Visual polish ===== */
+html { scroll-behavior: smooth; }
+::selection { background: #2563eb; color: #fff; }
+
+#jBar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 999;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    transition: width .12s linear; pointer-events: none;
+}
+
+.js-reveal { opacity: 0; transform: translateY(18px); }
+.js-reveal.in {
+    opacity: 1; transform: none;
+    transition: opacity .65s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion: reduce) {
+    .js-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+}
+
+.hero h1 {
+    background: linear-gradient(180deg, #ffffff, #c9d8f2);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.version-badge { box-shadow: 0 0 0 1px rgba(96,165,250,.30), 0 10px 28px -12px rgba(37,99,235,.9); }
+.hero-stat .num { text-shadow: 0 0 26px rgba(96,165,250,.30); }
+
+.feature-card {
+    position: relative;
+    background: linear-gradient(180deg, #ffffff, #fbfcfe);
+    border-color: #e6eaf0;
+}
+.feature-card::before {
+    content: ""; position: absolute; inset: -1px; border-radius: 11px; padding: 1px;
+    background: linear-gradient(135deg, rgba(37,99,235,.55), rgba(96,165,250,.10) 42%, transparent 72%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity .25s ease; pointer-events: none;
+}
+.feature-card:hover::before { opacity: 1; }
+.feature-card:hover { transform: translateY(-6px); box-shadow: 0 20px 42px -20px rgba(15,23,42,.42); }
+
+.download-btn {
+    background-image: linear-gradient(135deg, #2563eb, #1d4ed8);
+    box-shadow: 0 12px 26px -14px rgba(37,99,235,.95);
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -16px rgba(37,99,235,1);
+}
+
+.shot { transition: transform .25s ease, box-shadow .25s ease; }
+.shot:hover { transform: translateY(-4px); box-shadow: 0 22px 46px -22px rgba(15,23,42,.55); }
+
+.nav-links a { position: relative; transition: color .16s ease; }
+
+#jTop {
+    position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px;
+    display: none; place-items: center; cursor: pointer; z-index: 300;
+    border-radius: 50%; border: 1px solid #dbe3ee; background: rgba(255,255,255,.94);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    color: #2563eb; font-size: 18px; line-height: 1;
+    box-shadow: 0 12px 26px -14px rgba(15,23,42,.55);
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+#jTop.show { display: grid; }
+#jTop:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+@media (max-width: 768px) {
+    #jTop { right: 14px; bottom: 14px; width: 40px; height: 40px; }
+}
 </style>
 </head>
 <body>
@@ -237,6 +346,15 @@
                     <li><a href="#changelog">Changelog</a></li>
                 </ul>
             </nav>
+            <div class="lang-wrap">
+                <select id="langSel" aria-label="Website language">
+                    <option value="en">English</option>
+                    <option value="zh-CN">简体中文</option>
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                </select>
+            </div>
         </div>
     </header>
 
@@ -812,6 +930,129 @@
         paint(0);
     })();
     </script>
+
+<!-- ===== i18n loader: translations live in ./i18n.json (one page, no per-language copies) ===== -->
+<script>
+(function () {
+  var D = null;
+
+  function setAll(sel, arr) {
+    if (!arr) return;
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length && i < arr.length; i++) els[i].innerHTML = arr[i];
+  }
+
+  var noteEl = null;
+  function apply(lang) {
+    if (!D) return;
+    var d = D[lang] || D.en;
+
+    setAll(".nav-links a", d.nav);
+    setAll(".section h2", d.h2);
+    setAll(".hero-stat .lbl", d.lbl);
+    setAll(".feature-card h3", d.feat);
+    setAll(".download-info h3", d.dlh3);
+    setAll(".download-btn", d.dlbtn);
+    var hp = document.querySelector(".hero p");
+    if (hp && d.heroP) hp.textContent = d.heroP;
+
+    if (!noteEl) {
+      noteEl = document.createElement("div");
+      noteEl.className = "lang-note";
+      var hdr = document.querySelector(".site-header");
+      if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(noteEl, hdr.nextSibling);
+    }
+    noteEl.textContent = d.note || "";
+    noteEl.classList.toggle("on", !!d.note);
+
+    document.documentElement.setAttribute("lang", lang);
+    try { localStorage.setItem("jb_lang", lang); } catch (e) {}
+  }
+
+  function wire() {
+    var sel = document.getElementById("langSel");
+    if (!sel) return;
+    var saved = null;
+    try { saved = localStorage.getItem("jb_lang"); } catch (e) {}
+    var q = (location.search.match(/[?&]lang=([^&]+)/) || [])[1];
+    var lang = decodeURIComponent(q || saved || "en");
+    if (!D[lang]) lang = "en";
+    sel.value = lang;
+    if (lang !== "en") apply(lang);
+
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "en") {
+        try { localStorage.setItem("jb_lang", "en"); } catch (e) {}
+        location.href = location.pathname;
+        return;
+      }
+      apply(v);
+    });
+  }
+
+  fetch("./i18n.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j) { console.warn("[i18n] i18n.json unavailable, English only"); return; }
+      D = j;
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", wire);
+      } else { wire(); }
+    })
+    .catch(function (e) { console.warn("[i18n] load failed", e); });
+})();
+</script>
+
+<div id="jBar"></div>
+<button id="jTop" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<script>
+(function () {
+  var bar = document.getElementById("jBar");
+  var top = document.getElementById("jTop");
+
+  function onScroll() {
+    var d = document.documentElement;
+    var max = d.scrollHeight - d.clientHeight;
+    var p = max > 0 ? d.scrollTop / max : 0;
+    if (bar) bar.style.width = (p * 100).toFixed(2) + "%";
+    if (top) top.classList.toggle("show", d.scrollTop > 560);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (top) {
+    top.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+
+    // 只给可重复的卡片单元加动画，避免整节一起位移
+    var nodes = document.querySelectorAll(
+      ".feature-card, .shot, .download-box, .changelog-list li, .reader"
+    );
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.add("js-reveal");
+      io.observe(nodes[i]);
+    }
+    // 兜底：3 秒后强制显示，避免任何异常导致内容不可见
+    setTimeout(function () {
+      var left = document.querySelectorAll(".js-reveal:not(.in)");
+      for (var k = 0; k < left.length; k++) left[k].classList.add("in");
+    }, 3000);
+  }
+})();
+</script>
 </body>
 </html>
 
