@@ -9,7 +9,7 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: "Segoe UI", Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro SC", "Segoe UI", Arial, sans-serif;
             background-color: #ffffff;
             color: #1f2937;
             line-height: 1.7;
@@ -57,7 +57,7 @@
         }
         .hero-content { position: relative; z-index: 1; }
         .hero-content { max-width: 820px; margin: 0 auto; text-align: center; }
-        .hero h1 { font-size: 46px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+        .hero h1 { font-size: 46px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.02em; }
         .version-badge {
             display: inline-block; background-color: #1d4ed8; color: #eff6ff;
             font-size: 14px; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
@@ -67,12 +67,12 @@
             display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
             margin-top: 36px;
         }
-        .hero-stat .num { font-size: 30px; font-weight: 800; color: #2563eb; }
+        .hero-stat .num { font-size: 30px; font-weight: 700; color: #2563eb; letter-spacing: -0.02em; }
         .hero-stat .lbl { font-size: 13px; color: #64748b; }
 
         .section { padding: 64px 0; }
         .section h2 {
-            font-size: 26px; font-weight: 700; color: #111827; margin-bottom: 16px;
+            font-size: 26px; font-weight: 700; color: #111827; letter-spacing: -0.02em; margin-bottom: 16px;
             padding-bottom: 10px; border-bottom: 2px solid #2563eb; display: inline-block;
         }
         .section p, .section li { font-size: 16px; color: #374151; }
@@ -83,20 +83,64 @@
         }
         .feature-card {
             background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px;
-            padding: 22px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+            padding: 22px;
+            box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 6px 14px -6px rgba(15,23,42,.08), 0 16px 32px -22px rgba(15,23,42,.14);
+            transition: transform .34s cubic-bezier(.32,.72,0,1), box-shadow .34s cubic-bezier(.32,.72,0,1);
         }
-        .feature-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.07); }
-        .feature-card h3 { font-size: 18px; margin-bottom: 8px; color: #111827; }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 10px 20px -8px rgba(15,23,42,.14), 0 30px 54px -28px rgba(15,23,42,.30);
+        }
+        .feature-card h3 { font-size: 18px; margin-bottom: 8px; color: #111827; letter-spacing: -0.01em; }
         .feature-card p { font-size: 14.5px; color: #4b5563; }
 
         .shots-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 22px; margin-top: 28px;
+            gap: 30px 26px; margin-top: 30px;
         }
-        .shot { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; background: #0b1220; }
-        .shot img { width: 100%; display: block; }
+        .shot { background: transparent; border: 0; overflow: visible; }
+        .shot img {
+            width: 100%; display: block; border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(15,23,42,.09), 0 12px 26px -12px rgba(15,23,42,.24), 0 40px 68px -42px rgba(15,23,42,.34);
+            transition: box-shadow .34s cubic-bezier(.32,.72,0,1), transform .34s cubic-bezier(.32,.72,0,1);
+        }
+        .shot:hover img {
+            transform: translateY(-3px);
+            box-shadow: 0 1px 3px rgba(15,23,42,.10), 0 20px 38px -14px rgba(15,23,42,.28), 0 56px 90px -48px rgba(15,23,42,.42);
+        }
         .shot figcaption {
-            padding: 12px 14px; font-size: 14px; color: #e2e8f0; background: #0b1220;
+            padding: 14px 2px 0; font-size: 13px; line-height: 1.6; color: #64748b; background: transparent;
+        }
+
+        .gallery { margin-top: 32px; margin-bottom: 14px; }
+        .gal-main { margin: 0; display: flex; flex-direction: column; align-items: center; }
+        .gal-main img {
+            display: block; max-width: 100%; max-height: 600px; width: auto; height: auto;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(15,23,42,.09), 0 14px 30px -14px rgba(15,23,42,.26), 0 46px 76px -46px rgba(15,23,42,.36);
+        }
+        .gal-main figcaption {
+            margin-top: 20px; font-size: 13.5px; color: #64748b; text-align: center;
+            max-width: 660px; line-height: 1.65;
+        }
+        .gal-thumbs { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+        .gal-thumb {
+            width: 112px; height: 70px; padding: 0; border: 0; background: #0b1220;
+            border-radius: 9px; overflow: hidden; cursor: pointer; position: relative;
+            opacity: .58;
+            box-shadow: 0 1px 2px rgba(15,23,42,.10), 0 6px 14px -8px rgba(15,23,42,.20);
+            transition: opacity .26s cubic-bezier(.32,.72,0,1), transform .26s cubic-bezier(.32,.72,0,1), box-shadow .26s cubic-bezier(.32,.72,0,1);
+        }
+        .gal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gal-thumb:hover { opacity: .88; transform: translateY(-2px); }
+        .gal-thumb.is-active {
+            opacity: 1; transform: translateY(-2px);
+            box-shadow: 0 0 0 2px #3848c8, 0 10px 22px -10px rgba(56,72,200,.70);
+        }
+        @media (max-width: 720px) {
+            .gal-main img { max-height: 420px; }
+            .gal-thumb { width: 82px; height: 52px; }
+            .gal-thumbs { gap: 9px; }
         }
 
         .download-box {
@@ -123,7 +167,7 @@
             width: 8px; height: 8px; border-radius: 50%; background-color: #2563eb;
         }
         .note {
-            margin-top: 22px; background: #fffbeb; border: 1px solid #fcd34d;
+            margin-top: 30px; background: #fffbeb; border: 1px solid #fcd34d;
             border-radius: 10px; padding: 18px 22px; font-size: 14.5px; color: #78350f;
         }
         .note strong { color: #92400e; }
@@ -177,8 +221,8 @@
   font-family:Georgia,"Times New Roman",serif;-webkit-overflow-scrolling:touch}
 .pageR{padding:40px 34px 34px 48px}
 .pageL{padding:40px 48px 34px 34px}
-.eyebrow{font-family:"Segoe UI",Arial,sans-serif;font-size:10px;letter-spacing:.22em;color:#9aa3af;text-transform:uppercase}
-.title{font-family:"Segoe UI",Arial,sans-serif;font-size:22px;font-weight:700;color:#111827;margin:8px 0 0;line-height:1.26}
+.eyebrow{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro SC","Segoe UI",Arial,sans-serif;font-size:10px;letter-spacing:.22em;color:#9aa3af;text-transform:uppercase}
+.title{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro SC","Segoe UI",Arial,sans-serif;font-size:22px;font-weight:700;color:#111827;margin:8px 0 0;line-height:1.26}
 .rule{width:36px;height:3px;background:#2563eb;margin:13px 0 18px}
 .page p{font-size:14px;line-height:1.8;color:#3b3f46;margin-bottom:12px}
 .list{list-style:none;margin:0;padding:0}
@@ -187,7 +231,7 @@
 .list li b{color:#111827;font-weight:700}
 .code{font-family:"Consolas",ui-monospace,monospace;font-size:11.5px;line-height:1.85;color:#334155;
   background:#f0efe8;border-left:3px solid #2563eb;padding:10px 12px;margin:12px 0;white-space:pre-wrap;word-break:break-all}
-.folio{position:absolute;bottom:14px;font-family:"Segoe UI",Arial,sans-serif;font-size:10px;letter-spacing:.16em;color:#a5adba}
+.folio{position:absolute;bottom:14px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro SC","Segoe UI",Arial,sans-serif;font-size:10px;letter-spacing:.16em;color:#a5adba}
 .folio.r{right:36px}
 .folio.l{left:36px}
 
@@ -205,13 +249,13 @@
 .cover-url{font-size:11px;color:#64748b;margin-top:12px;letter-spacing:.04em}
 
 .book-bar{max-width:900px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.navbtn{font-family:"Segoe UI",Arial,sans-serif;font-size:13px;padding:9px 18px;border-radius:6px;
+.navbtn{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro SC","Segoe UI",Arial,sans-serif;font-size:13px;padding:9px 18px;border-radius:6px;
   border:1px solid #d1d5db;background:#fff;color:#111827;cursor:pointer;transition:border-color .18s,color .18s}
 .navbtn:hover:not(:disabled){border-color:#2563eb;color:#2563eb}
 .navbtn:disabled{opacity:.4;cursor:not-allowed}
-.counter{font-family:"Segoe UI",Arial,sans-serif;font-size:12px;color:#6b7280}
+.counter{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro SC","Segoe UI",Arial,sans-serif;font-size:12px;color:#6b7280}
 .counter b{color:#2563eb;font-size:14px}
-.hint{max-width:900px;margin:10px auto 0;font-family:"Segoe UI",Arial,sans-serif;font-size:11px;
+.hint{max-width:900px;margin:10px auto 0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro SC","Segoe UI",Arial,sans-serif;font-size:11px;
   color:#9ca3af;text-align:center;letter-spacing:.12em}
 
 @media (max-width:768px){
@@ -280,22 +324,26 @@ html { scroll-behavior: smooth; }
     opacity: 0; transition: opacity .25s ease; pointer-events: none;
 }
 .feature-card:hover::before { opacity: 1; }
-.feature-card:hover { transform: translateY(-6px); box-shadow: 0 20px 42px -20px rgba(15,23,42,.42); }
+.feature-card:hover { transform: translateY(-6px); box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 12px 24px -10px rgba(15,23,42,.16), 0 34px 60px -30px rgba(15,23,42,.34); }
 
 .download-btn {
     background-image: linear-gradient(135deg, #4d5ce4 0%, #3848c8 52%, #2b37a0 100%);
     background-color: #3848c8;
     box-shadow: 0 12px 26px -14px rgba(56,72,200,.95);
-    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .3s cubic-bezier(.32,.72,0,1), box-shadow .3s cubic-bezier(.32,.72,0,1), background-color .2s ease;
+}
+.download-btn:active {
+    transform: translateY(0) scale(.97);
+    box-shadow: 0 5px 12px -8px rgba(56,72,200,.9);
 }
 .download-btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px) scale(1.012);
     background-image: linear-gradient(135deg, #5a68ee 0%, #4151d6 52%, #303fa8 100%);
     box-shadow: 0 18px 34px -16px rgba(56,72,200,1);
 }
 
-.shot { transition: transform .25s ease, box-shadow .25s ease; }
-.shot:hover { transform: translateY(-4px); box-shadow: 0 22px 46px -22px rgba(15,23,42,.55); }
+.shot:hover figcaption { color: #334155; }
 
 .nav-links a { position: relative; transition: color .16s ease; }
 
@@ -455,31 +503,37 @@ html { scroll-behavior: smooth; }
         <section class="section" id="screenshots">
             <div class="container">
                 <h2>Screenshots &mdash; v2.0, x86_64 and AArch64</h2>
-                <div class="shots-grid">
-                    <figure class="shot">
-                        <img src="images/07-desktop.png" alt="JackBOT OS 2.0 desktop on x86_64" />
-                        <figcaption>x86_64 desktop (VirtualBox, VMSVGA) &mdash; Moscow River wallpaper, icon dock and taskbar.</figcaption>
+                <div class="gallery">
+                    <figure class="gal-main">
+                        <img id="galMain" src="images/07-desktop.png" alt="JackBOT OS 2.0 desktop on x86_64" />
+                        <figcaption id="galCap">x86_64 desktop (VirtualBox, VMSVGA) &mdash; Moscow River wallpaper, icon dock and taskbar.</figcaption>
                     </figure>
-                    <figure class="shot">
-                        <img src="images/11-installer-language.png" alt="Installer language step with English selected" />
-                        <figcaption>x86_64 installer, language step &mdash; English selected, 205 languages listed in native names.</figcaption>
-                    </figure>
-                    <figure class="shot">
-                        <img src="images/21-arm-picker.png" alt="AArch64 first-boot language picker" />
-                        <figcaption>AArch64 first boot &mdash; the same language picker, here showing the English entries.</figcaption>
-                    </figure>
-                    <figure class="shot">
-                        <img src="images/22-arm-lock.png" alt="AArch64 lock screen" />
-                        <figcaption>AArch64 lock screen &mdash; clock read from the PL031 RTC, tap to unlock.</figcaption>
-                    </figure>
-                    <figure class="shot">
-                        <img src="images/23-arm-home.png" alt="AArch64 home screen" />
-                        <figcaption>AArch64 home &mdash; phone-style status bar, eight apps on the Moscow River wallpaper.</figcaption>
-                    </figure>
-                    <figure class="shot">
-                        <img src="images/24-arm-phone.png" alt="AArch64 Phone app showing live modem status" />
-                        <figcaption>Phone app &mdash; SIM, network and signal level read live from the AT modem.</figcaption>
-                    </figure>
+                    <div class="gal-thumbs" role="tablist" aria-label="Screenshot selector">
+                    <button type="button" class="gal-thumb is-active" role="tab" aria-selected="true" data-src="images/07-desktop.png" data-alt="JackBOT OS 2.0 desktop on x86_64" aria-label="Screenshot 1">
+                        <img src="images/07-desktop.png" alt="" />
+                        <span class="gal-cap" hidden>x86_64 desktop (VirtualBox, VMSVGA) &mdash; Moscow River wallpaper, icon dock and taskbar.</span>
+                    </button>
+                    <button type="button" class="gal-thumb" role="tab" aria-selected="false" data-src="images/11-installer-language.png" data-alt="Installer language step with English selected" aria-label="Screenshot 2">
+                        <img src="images/11-installer-language.png" alt="" />
+                        <span class="gal-cap" hidden>x86_64 installer, language step &mdash; English selected, 205 languages listed in native names.</span>
+                    </button>
+                    <button type="button" class="gal-thumb" role="tab" aria-selected="false" data-src="images/21-arm-picker.png" data-alt="AArch64 first-boot language picker" aria-label="Screenshot 3">
+                        <img src="images/21-arm-picker.png" alt="" />
+                        <span class="gal-cap" hidden>AArch64 first boot &mdash; the same language picker, here showing the English entries.</span>
+                    </button>
+                    <button type="button" class="gal-thumb" role="tab" aria-selected="false" data-src="images/22-arm-lock.png" data-alt="AArch64 lock screen" aria-label="Screenshot 4">
+                        <img src="images/22-arm-lock.png" alt="" />
+                        <span class="gal-cap" hidden>AArch64 lock screen &mdash; clock read from the PL031 RTC, tap to unlock.</span>
+                    </button>
+                    <button type="button" class="gal-thumb" role="tab" aria-selected="false" data-src="images/23-arm-home.png" data-alt="AArch64 home screen" aria-label="Screenshot 5">
+                        <img src="images/23-arm-home.png" alt="" />
+                        <span class="gal-cap" hidden>AArch64 home &mdash; phone-style status bar, eight apps on the Moscow River wallpaper.</span>
+                    </button>
+                    <button type="button" class="gal-thumb" role="tab" aria-selected="false" data-src="images/24-arm-phone.png" data-alt="AArch64 Phone app showing live modem status" aria-label="Screenshot 6">
+                        <img src="images/24-arm-phone.png" alt="" />
+                        <span class="gal-cap" hidden>Phone app &mdash; SIM, network and signal level read live from the AT modem.</span>
+                    </button>
+                    </div>
                 </div>
                 <div class="note">
                     <strong>Install step, honestly:</strong> the x86_64 installer needs an AHCI disk. Under VirtualBox its AHCI IDENTIFY command never completes, so the wizard reports &ldquo;No hard disk detected&rdquo; and the install does not finish yet &mdash; the disk probe is the open bug, not the screenshots. The language step above is a real v2.0 capture; the old 1.0.9 disk/completion shots were removed rather than relabelled.
@@ -942,7 +996,7 @@ html { scroll-behavior: smooth; }
 
     // 只给可重复的卡片单元加动画，避免整节一起位移
     var nodes = document.querySelectorAll(
-      ".feature-card, .shot, .download-box, .changelog-list li, .reader"
+      ".feature-card, .gallery, .download-box, .changelog-list li, .reader"
     );
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].classList.add("js-reveal");
@@ -954,6 +1008,39 @@ html { scroll-behavior: smooth; }
       for (var k = 0; k < left.length; k++) left[k].classList.add("in");
     }, 3000);
   }
+})();
+</script>
+
+<script>
+(function () {
+  var main = document.getElementById("galMain");
+  var cap = document.getElementById("galCap");
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll(".gal-thumb"));
+  if (!main || !cap || !thumbs.length) return;
+  function pick(btn) {
+    var txt = btn.querySelector(".gal-cap");
+    thumbs.forEach(function (b) {
+      b.classList.remove("is-active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("is-active");
+    btn.setAttribute("aria-selected", "true");
+    main.src = btn.getAttribute("data-src");
+    main.alt = btn.getAttribute("data-alt") || "";
+    cap.textContent = txt ? txt.textContent : "";
+  }
+  thumbs.forEach(function (btn, i) {
+    btn.addEventListener("click", function () { pick(btn); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var step = e.key === "ArrowRight" ? 1 : thumbs.length - 1;
+        var next = thumbs[(i + step) % thumbs.length];
+        next.focus();
+        pick(next);
+      }
+    });
+  });
 })();
 </script>
 </body>
